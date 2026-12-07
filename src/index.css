@@ -1,14 +1,17 @@
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  line-height: 1.5;
-  text-align: center;
+/* ============================================================
+   Reset básico y tipografía
+   ============================================================ */
+* {
+  box-sizing: border-box;
 }
 
-h2 { margin: 18px 0 16px; font-size: 1.8rem; line-height: 1.2; }
-h4 { margin: 0 0 8px; font-size: 1.2rem; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
 
 /* ============================================================
    Cabecera
@@ -20,29 +23,114 @@ h4 { margin: 0 0 8px; font-size: 1.2rem; }
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
-  background:  #d14848;
+  background: #1571c1;
 }
-#cabecera .logo { height: 2.2rem; width: auto; }
+#cabecera .logo {
+  height: 3.2rem;
+  width: 3.2rem;
+  object-fit: contain;
+  display: block;
+}
 #cabecera .mensaje {
   margin: 0;
   font-size: 1.15rem;
   font-weight: 600;
-  color: #4fc3f7;
+  color: #0b0b0b;
 }
-
 
 /* ============================================================
-   Contenedor de cada página (el div que cuelga de #root,
-   salvo la cabecera)
+   Contenedor principal y zona del buscador
    ============================================================ */
-#root > div:not(#cabecera) {
-  max-width: 1100px;
+#root > div > div:not(#cabecera) {
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 16px 16px 48px;
+  padding: 20px 16px 48px;
+  text-align: center; /* Centra el título, el input y los botones */
 }
 
-/* Texto del componente Location */
-#divlocation, #divproductid, #divsearch {
-  font-size: 0.8rem;
-  color: var(--muted);
+#buscador {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 16px 0 18px;
+  color: #111111;
+}
+
+#query {
+  display: block;
+  margin: 0 auto 14px;
+  width: 220px;
+  padding: 5px 8px;
+  font-size: 0.9rem;
+  border: 1px solid #a0a0a0;
+  border-radius: 2px;
+}
+
+#botonsearch,
+#botonall {
+  padding: 4px 10px;
+  margin: 0 6px 24px;
+  font-size: 0.85rem;
+  background-color: #efefef;
+  border: 1px solid #767676;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#botonsearch:hover,
+#botonall:hover {
+  background-color: #e2e2e2;
+}
+
+/* ============================================================
+   Cuadrícula y tarjetas de resultados (#resultados)
+   ============================================================ */
+#resultados {
+  list-style: none;
+  padding: 0;
+  margin: 10px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+  gap: 24px;
+}
+
+#resultados li {
+  border: 1px solid #d8d8d8;
+  padding: 22px 16px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+/* Textos de la tarjeta */
+#resultados li h5 {
+  order: 1;
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  font-weight: 400; /* Normal para que destaque el <b> si lo añades */
+  color: #333333;
+}
+
+#resultados li p {
+  order: 2;
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: #333333;
+}
+
+/* Imagen del avatar abajo */
+#resultados li img {
+  order: 3;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  #resultados {
+    grid-template-columns: 1fr;
+  }
 }
