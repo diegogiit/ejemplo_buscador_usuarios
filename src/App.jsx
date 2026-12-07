@@ -6,7 +6,15 @@ function App() {
   
 
   return (
-    <Header/>
+    <div className="App">
+     <Header/>
+    <h2 id = "buscador"></h2>
+    <input id="query"/>
+    <button id="botonsearch"></button>
+    
+    
+    </div>
+   
    )
 }
 
