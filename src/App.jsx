@@ -10,28 +10,34 @@ function App() {
   const  [resultado, setResultado] = useState(null); //estado de la aplicación
   const  [error, setError] = useState(null)
 
-function handleBuscar() {
-setResultado(mock1.users)
-}
-
-
-
-  async function handleBuscarTodos() {
+  async function Buscar(parametro) {
   setError(null);          // limpia el error anterior
-  if (!CONFIG.use_server) {
-    setResultado(mock1.users);
-  } else {
-    const url = 'https://dummyjson.com/users'
-    const response = await fetch(url);
-    const json = await response.json();
+  if (CONFIG.use_server) {
+    try{
+      let queryparams;
+      if(parametro=== "all"){
+        queryparams = "?limit=" + CONFIG.num_items;
+      }
+      else{ 
+        queryparams = "/search?q=" + query;
+      }
+
+    const url = CONFIG.server_url
+    const response = await fetch(`${url}${queryparams}`);
+    const resultado = await response.json();
 
     if (response.status === 200) {
-    setResultado(json.users);
+    setResultado(resultado.users);
     } else {
     setResultado(null);
-    setError(json.error);
+    setError(resultado.error);
+    }} catch(error){
+      console.log(error);
     }
-  }
+  } 
+  else { 
+    setResultado(mock1.users);
+    } 
 }
     
     
@@ -46,8 +52,8 @@ setResultado(mock1.users)
     value={query}
     onChange={e=> setQuery(e.target.value)}
     />
-    <button id="botonsearch"  onClick={()=>handleBuscar()}>Buscar</button>
-    <button id="botonall"  onClick={()=>handleBuscarTodos()}>Ver Todos</button>
+    <button id="botonsearch"  onClick={()=>Buscar()}>Buscar</button>
+    <button id="botonall"  onClick={()=>Buscar("all")}>Ver Todos</button>
 
     {resultado && <Resultados resultado={resultado}/>}
     </div>
