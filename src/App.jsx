@@ -25,18 +25,16 @@ function App() {
     const url = CONFIG.server_url
     const response = await fetch(`${url}${queryparams}`);
     const resultado = await response.json();
-
-    if (response.status === 200) {
-    setResultado(resultado.users);
-    } else {
-    setResultado(null);
-    setError(resultado.error);
-    }} catch(error){
+    setResultado(resultado.users)
+    setError(null)
+    } catch(error){
       console.log(error);
+      setError({description: error.message});
     }
   } 
   else { 
     setResultado(mock1.users);
+    setError(null)
     } 
 }
     
@@ -44,7 +42,7 @@ function App() {
   return (
     <div>
      <Header/>
-    <h2 id = "buscador">Buscador</h2>
+    <h2 id = "buscador">Buscador de usuarios</h2>
     <input 
     id="query" 
     type="text" 
@@ -54,7 +52,7 @@ function App() {
     />
     <button id="botonsearch"  onClick={()=>Buscar()}>Buscar</button>
     <button id="botonall"  onClick={()=>Buscar("all")}>Ver Todos</button>
-
+    {error && <h1>ha habido un error: {error.description}</h1>}
     {resultado && <Resultados resultado={resultado}/>}
     </div>
    
